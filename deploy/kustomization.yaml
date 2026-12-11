@@ -14,4 +14,4 @@ resources:
 images:
   - name: spring-petclinic
     newName: acrspringclinictest01.azurecr.io/springpetclinic
-    newTag: "initial"
+    newTag: "694d0c7"
