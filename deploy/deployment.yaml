@@ -21,31 +21,31 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: postgres
-            # demo-secret 의 키 5개를 환경 변수로 받습니다 (Secret은 Git에 넣지 않고 kubectl로 생성)
+            # demo-db 의 키 5개를 환경 변수로 받습니다 (Secret은 Git에 넣지 않고 kubectl로 생성)
             - name: POSTGRES_HOST
               valueFrom:
                 secretKeyRef:
-                  name: demo-secret
+                  name: demo-db
                   key: host
             - name: POSTGRES_PORT
               valueFrom:
                 secretKeyRef:
-                  name: demo-secret
+                  name: demo-db
                   key: port
             - name: POSTGRES_DB
               valueFrom:
                 secretKeyRef:
-                  name: demo-secret
+                  name: demo-db
                   key: database
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
-                  name: demo-secret
+                  name: demo-db
                   key: username
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: demo-secret
+                  name: demo-db
                   key: password
             # 위 변수로 접속 정보를 조립합니다. $(변수) 는 위에서 먼저 선언한 것만 쓸 수 있습니다
             - name: SPRING_DATASOURCE_URL
